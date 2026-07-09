@@ -1,0 +1,318 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>DISC.IO | AI Behavioral Self-Awareness Profile</title>
+  <meta name="description" content="DISC.IO is a free behavioral self-awareness profile for ages 7 to 75.">
+  <link rel="stylesheet" href="styles.css">
+</head>
+<body>
+  <a class="skip-link" href="#main">Skip to content</a>
+
+  <header class="site-header">
+    <nav class="nav shell" aria-label="Primary">
+      <a class="brand" href="#home" data-route="home" aria-label="DISC.IO home">
+        <span class="brand-mark">D</span>
+        <span>DISC.IO</span>
+      </a>
+      <button class="nav-toggle" type="button" aria-label="Open menu" aria-expanded="false">☰</button>
+      <div class="nav-links" id="navLinks">
+        <a href="#start" data-route="start">Start</a>
+        <a href="#assessment" data-route="assessment">Assessment</a>
+        <a href="#results" data-route="results">Results</a>
+        <a href="#coach" data-route="coach">Coach</a>
+        <a href="#privacy" data-route="privacy">Privacy</a>
+      </div>
+    </nav>
+  </header>
+
+  <main id="main">
+    <section id="home" class="view active">
+      <div class="hero shell">
+        <div class="hero-copy">
+          <p class="eyebrow">Free static MVP • ages 7–75 • privacy-first</p>
+          <h1>AI-style behavioral self-awareness for life, school, work, leadership, and teams.</h1>
+          <p class="lead">DISC.IO helps people understand how they may prefer to decide, communicate, handle conflict, respond to change, and work with others.</p>
+          <div class="hero-actions">
+            <a class="button primary" href="#start" data-route="start">Take the Profile</a>
+            <a class="button secondary" href="#privacy" data-route="privacy">View Privacy Guardrails</a>
+          </div>
+          <p class="disclaimer">This is a behavioral self-awareness profile, not a diagnosis.</p>
+        </div>
+        <div class="hero-card" aria-label="DISC.IO profile preview">
+          <div class="mini-bars">
+            <div><span>Drive</span><b style="width:82%"></b></div>
+            <div><span>Influence</span><b style="width:68%"></b></div>
+            <div><span>Steadiness</span><b style="width:43%"></b></div>
+            <div><span>Clarity</span><b style="width:74%"></b></div>
+          </div>
+          <h2>Profile output</h2>
+          <p>Your responses suggest a Drive–Clarity blend: direct, goal-oriented, and focused on practical accuracy.</p>
+        </div>
+      </div>
+
+      <div class="shell section-grid">
+        <article class="info-card">
+          <h2>Age-adapted experience</h2>
+          <p>Child, teen, adult, and senior modes use different language and scenarios while keeping the scoring model consistent.</p>
+        </article>
+        <article class="info-card">
+          <h2>Deterministic scoring</h2>
+          <p>Each answer has D/I/S/C weights. Scores are normalized from 0 to 100 with a confidence estimate.</p>
+        </article>
+        <article class="info-card">
+          <h2>Local-first privacy</h2>
+          <p>This free version stores results only in your browser unless you export or copy them.</p>
+        </article>
+      </div>
+    </section>
+
+    <section id="start" class="view">
+      <div class="shell narrow">
+        <p class="eyebrow">Step 1</p>
+        <h1>Age gate and consent</h1>
+        <p class="lead">Choose the correct age mode. Gender is optional and never changes scoring.</p>
+
+        <form id="profileForm" class="panel form-panel">
+          <label>
+            Display name
+            <input id="displayName" name="displayName" type="text" maxlength="60" autocomplete="name" placeholder="Example: Ryan">
+          </label>
+
+          <label>
+            Age
+            <input id="age" name="age" type="number" min="7" max="75" required placeholder="7–75">
+          </label>
+
+          <label>
+            Optional gender for fairness review only
+            <select id="gender" name="gender">
+              <option value="">Prefer not to say</option>
+              <option value="female">Female</option>
+              <option value="male">Male</option>
+              <option value="self-described">Self-described</option>
+            </select>
+          </label>
+
+          <div id="modePreview" class="notice">Enter an age to select a mode.</div>
+
+          <div id="adultConsent" class="consent-block hidden">
+            <label class="check">
+              <input type="checkbox" id="adultConsentCheck">
+              <span>I consent to take this behavioral self-awareness profile and understand it is not a diagnosis or hiring-selection tool.</span>
+            </label>
+          </div>
+
+          <div id="minorConsent" class="consent-block hidden">
+            <label>
+              Parent/guardian name
+              <input id="guardianName" type="text" maxlength="80" placeholder="Required for users under 18">
+            </label>
+            <label class="check">
+              <input type="checkbox" id="guardianConsentCheck">
+              <span>I am the parent/guardian and consent to this minor taking a behavioral self-awareness profile.</span>
+            </label>
+            <label class="check">
+              <input type="checkbox" id="childAssentCheck">
+              <span>The child/teen agrees to answer the questions and understands they can stop.</span>
+            </label>
+          </div>
+
+          <button class="button primary full" type="submit">Continue to Assessment</button>
+        </form>
+      </div>
+    </section>
+
+    <section id="assessment" class="view">
+      <div class="shell narrow">
+        <div class="assessment-header">
+          <div>
+            <p class="eyebrow">Step 2</p>
+            <h1 id="assessmentTitle">Assessment</h1>
+          </div>
+          <button class="button ghost" id="resetAssessment" type="button">Reset</button>
+        </div>
+
+        <div id="assessmentLocked" class="panel">
+          <h2>Start with age gate</h2>
+          <p>Please complete the age gate and consent screen first.</p>
+          <a class="button primary" href="#start" data-route="start">Go to Start</a>
+        </div>
+
+        <div id="assessmentApp" class="hidden">
+          <div class="progress-wrap" aria-label="Assessment progress">
+            <div class="progress-meta">
+              <span id="questionCounter">Question 1 of 20</span>
+              <span id="progressPercent">0%</span>
+            </div>
+            <div class="progress-track"><div id="progressBar"></div></div>
+          </div>
+
+          <form id="questionForm" class="panel question-panel">
+            <p id="questionCategory" class="pill">Category</p>
+            <fieldset>
+              <legend id="questionText">Question text</legend>
+              <div id="answerOptions" class="answer-options"></div>
+            </fieldset>
+            <div class="question-actions">
+              <button class="button secondary" id="backQuestion" type="button">Back</button>
+              <button class="button primary" id="nextQuestion" type="submit">Next</button>
+            </div>
+          </form>
+        </div>
+      </div>
+    </section>
+
+    <section id="results" class="view">
+      <div class="shell">
+        <div class="results-header">
+          <div>
+            <p class="eyebrow">Step 3</p>
+            <h1>Your results</h1>
+          </div>
+          <div class="result-actions">
+            <button class="button secondary" id="exportResults" type="button">Export JSON</button>
+            <button class="button danger" id="deleteResults" type="button">Delete Local Data</button>
+          </div>
+        </div>
+
+        <div id="noResults" class="panel">
+          <h2>No completed profile yet</h2>
+          <p>Complete the assessment to generate your profile.</p>
+          <a class="button primary" href="#assessment" data-route="assessment">Go to Assessment</a>
+        </div>
+
+        <div id="resultsApp" class="hidden">
+          <div class="result-summary panel">
+            <p class="pill" id="resultMode">Adult Mode</p>
+            <h2 id="blendName">Drive–Clarity Blend</h2>
+            <p id="resultSummaryText"></p>
+            <p class="disclaimer">This is a behavioral self-awareness profile, not a diagnosis.</p>
+          </div>
+
+          <div class="score-grid">
+            <article class="score-card">
+              <h3>Drive</h3>
+              <div class="scorebar"><span id="barD"></span></div>
+              <strong id="scoreD">0</strong>
+              <p>Action, directness, initiative, challenge response.</p>
+            </article>
+            <article class="score-card">
+              <h3>Influence</h3>
+              <div class="scorebar"><span id="barI"></span></div>
+              <strong id="scoreI">0</strong>
+              <p>Social energy, persuasion, enthusiasm, connection.</p>
+            </article>
+            <article class="score-card">
+              <h3>Steadiness</h3>
+              <div class="scorebar"><span id="barS"></span></div>
+              <strong id="scoreS">0</strong>
+              <p>Patience, consistency, loyalty, supportive pacing.</p>
+            </article>
+            <article class="score-card">
+              <h3>Clarity</h3>
+              <div class="scorebar"><span id="barC"></span></div>
+              <strong id="scoreC">0</strong>
+              <p>Accuracy, structure, careful thinking, risk control.</p>
+            </article>
+          </div>
+
+          <div class="details-grid">
+            <article class="panel">
+              <h2>Communication strengths</h2>
+              <ul id="strengthList"></ul>
+            </article>
+            <article class="panel">
+              <h2>Stress triggers</h2>
+              <ul id="stressList"></ul>
+            </article>
+            <article class="panel">
+              <h2>Growth opportunities</h2>
+              <ul id="growthList"></ul>
+            </article>
+            <article class="panel">
+              <h2>How others should communicate</h2>
+              <ul id="othersList"></ul>
+            </article>
+          </div>
+
+          <div class="panel">
+            <h2>Confidence</h2>
+            <p id="confidenceText"></p>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <section id="coach" class="view">
+      <div class="shell narrow">
+        <p class="eyebrow">Step 4</p>
+        <h1>DISC.IO Coach</h1>
+        <p class="lead">This free version uses local profile rules, not a paid AI API. It gives age-appropriate coaching based on your latest results.</p>
+
+        <div id="coachLocked" class="panel">
+          <h2>Complete a profile first</h2>
+          <p>The coach needs your local results to personalize guidance.</p>
+          <a class="button primary" href="#assessment" data-route="assessment">Take Assessment</a>
+        </div>
+
+        <div id="coachApp" class="panel hidden">
+          <label>
+            What do you want help with?
+            <select id="coachTopic">
+              <option value="communication">Communication</option>
+              <option value="conflict">Conflict</option>
+              <option value="motivation">Motivation</option>
+              <option value="learning">Learning or coaching</option>
+              <option value="teamwork">Teamwork</option>
+            </select>
+          </label>
+          <label>
+            Add context
+            <textarea id="coachContext" rows="5" placeholder="Example: I need to talk to someone who wants more details before making a decision."></textarea>
+          </label>
+          <button class="button primary full" id="runCoach" type="button">Generate Guidance</button>
+          <div id="coachOutput" class="coach-output hidden" aria-live="polite"></div>
+        </div>
+      </div>
+    </section>
+
+    <section id="privacy" class="view">
+      <div class="shell narrow">
+        <p class="eyebrow">Privacy-first MVP</p>
+        <h1>Privacy and safety guardrails</h1>
+        <div class="panel prose">
+          <h2>What this free version does</h2>
+          <p>This static website processes assessment responses in your browser. Results are stored in localStorage on your device so the site works for free without a database.</p>
+
+          <h2>What this version does not do</h2>
+          <ul>
+            <li>No clinical diagnosis.</li>
+            <li>No hiring-selection recommendation.</li>
+            <li>No sale of personal data.</li>
+            <li>No voice, video, biometrics, or facial analysis.</li>
+            <li>No gender-based scoring.</li>
+          </ul>
+
+          <h2>For children and teens</h2>
+          <p>Child Mode and Teen Mode require parent/guardian consent and child/teen assent before the assessment starts.</p>
+
+          <h2>Data controls</h2>
+          <p>You can export the local result JSON or delete all local data from the Results page.</p>
+        </div>
+      </div>
+    </section>
+  </main>
+
+  <footer class="site-footer">
+    <div class="shell footer-grid">
+      <p><strong>DISC.IO</strong> — Behavioral self-awareness profile.</p>
+      <p>This is a behavioral self-awareness profile, not a diagnosis.</p>
+    </div>
+  </footer>
+
+  <script src="questions.js"></script>
+  <script src="app.js"></script>
+</body>
+</html>
